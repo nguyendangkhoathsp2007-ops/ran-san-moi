@@ -1,14 +1,3 @@
-"""
-test_ai.py - Bộ kiểm thử tự động toàn diện cho AI Snake Game
-Kiểm tra chi tiết 6 kịch bản theo yêu cầu mục 10:
-  1. Thức ăn ở vị trí gần.
-  2. Thức ăn ở vị trí xa.
-  3. Đường đi có nhiều vật cản phức tạp.
-  4. Thức ăn xuất hiện ở vị trí mới sau khi ăn.
-  5. Rắn có chiều dài lớn (Endgame / High occupancy).
-  6. Xử lý tình huống ngõ cụt & sinh tồn (Dead-end survival).
-  7. Tính đúng đắn toán học của Chu trình Hamiltonian 20x20.
-"""
 
 import unittest
 from astar import AStar, manhattan_distance, get_neighbors
@@ -30,7 +19,6 @@ class TestAISnake(unittest.TestCase):
         self.ai = AIController(self.grid_w, self.grid_h)
 
     def test_01_hamiltonian_cycle_validity(self):
-        """Kiểm tra tính đúng đắn toán học của chu trình Hamiltonian 20x20."""
         self.assertTrue(self.hamiltonian.is_valid, "Chu trình Hamiltonian phải hợp lệ")
         self.assertEqual(len(self.hamiltonian.cycle_path), self.total_cells, "Chu trình phải chứa đủ 400 ô")
 
