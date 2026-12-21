@@ -1,9 +1,3 @@
-"""
-game.py - Quản lý trạng thái trò chơi Snake AI
-Xử lý vòng lặp cập nhật, thời gian, điểm số, bắt sự kiện chuột và phím tắt,
-và điều phối các module: Snake, Food, AIController, Visualizer.
-"""
-
 import pygame
 import time
 from typing import List
@@ -21,8 +15,6 @@ class Game:
 
         self.screen = pygame.display.set_mode((settings.WINDOW_WIDTH, settings.WINDOW_HEIGHT))
         self.clock = pygame.time.Clock()
-
-        # Khởi tạo các thành phần thực thể
         self.food = Food(settings.GRID_WIDTH, settings.GRID_HEIGHT)
         self.ai = AIController(settings.GRID_WIDTH, settings.GRID_HEIGHT)
         total = settings.GRID_WIDTH * settings.GRID_HEIGHT
@@ -31,7 +23,6 @@ class Game:
         self.snake = Snake(start_pos=cycle[0], initial_length=3, initial_body=start_body)
         self.visualizer = Visualizer(self.screen)
 
-        # Trạng thái trò chơi
         self.is_running = True
         self.is_paused = False
         self.is_game_over = False
@@ -142,7 +133,6 @@ class Game:
         ])
 
     def toggle_pause(self):
-        """Bật/tắt tạm dừng game."""
         self.is_paused = not self.is_paused
         self.btn_pause.text = "Tiếp tục (Space)" if self.is_paused else "Tạm dừng (Space)"
 
@@ -162,7 +152,6 @@ class Game:
         self.ai.status_description = "Đã khởi động lại"
 
     def increase_speed(self):
-        """Tăng tốc độ game."""
         if self.fps_index < len(self.fps_keys) - 1:
             self.fps_index += 1
             self.btn_speed_info.text = f"Tốc độ: {self.fps_keys[self.fps_index]}"
