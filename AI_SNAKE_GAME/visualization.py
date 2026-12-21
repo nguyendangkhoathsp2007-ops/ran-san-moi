@@ -1,13 +1,3 @@
-"""
-visualization.py - Giao diện đồ họa, bảng điều khiển Dashboard và trực quan hóa thuật toán
-Hỗ trợ:
-  - Vẽ bản đồ lưới 20x20, rắn chuyển động mượt, thức ăn và hiệu ứng
-  - Trực quan hóa các ô A* đã duyệt (xanh dương)
-  - Trực quan hóa đường đi A* (vàng)
-  - Trực quan hóa Chu trình Hamiltonian (tím)
-  - Bảng Dashboard hiển thị 8 thông số thống kê thời gian thực
-  - Hệ thống nút bấm tương tác (Start/Pause, Restart, Speed, Toggles, Modes)
-"""
 
 import pygame
 import time
