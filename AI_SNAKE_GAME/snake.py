@@ -1,7 +1,3 @@
-"""
-snake.py - Xử lý chuyển động, trạng thái và kiểm tra va chạm của rắn
-Bao gồm: Lưu trữ thân rắn, di chuyển, mô phỏng bước đi, kiểm tra an toàn va chạm.
-"""
 
 from typing import List, Tuple, Optional
 
@@ -60,10 +56,7 @@ class Snake:
         return 0 <= x < grid_w and 0 <= y < grid_h
 
     def will_collide(self, next_pos: Tuple[int, int], grid_w: int, grid_h: int, will_grow: bool = False) -> bool:
-        """
-        Kiểm tra bước di chuyển tiếp theo có gây va chạm với tường hoặc thân rắn không.
-        Lưu ý: Nếu không ăn thức ăn (will_grow=False), đuôi rắn sẽ co lại và ô đuôi trở thành hợp lệ!
-        """
+ 
         x, y = next_pos
         # Va chạm với tường biên
         if not (0 <= x < grid_w and 0 <= y < grid_h):
@@ -75,10 +68,6 @@ class Snake:
         return next_pos in obstacles
 
     def move(self, next_pos: Tuple[int, int], grow: bool = False):
-        """
-        Thực hiện di chuyển đầu rắn sang ô next_pos.
-        Nếu grow=True, không rút đuôi (rắn dài thêm 1 ô).
-        """
         # Cập nhật hướng di chuyển
         self.direction = (next_pos[0] - self.head[0], next_pos[1] - self.head[1])
         # Đưa đầu mới vào vị trí đầu tiên
@@ -88,10 +77,6 @@ class Snake:
             self.body.pop()
 
     def simulate_step(self, next_pos: Tuple[int, int], will_grow: bool = False) -> List[Tuple[int, int]]:
-        """
-        Mô phỏng trạng thái thân rắn sau khi di chuyển đến next_pos mà không làm thay đổi trạng thái thật.
-        Hỗ trợ AI dự đoán trước cấu trúc thân rắn để tránh tự mắc kẹt.
-        """
         new_body = [next_pos] + list(self.body)
         if not will_grow:
             new_body.pop()
