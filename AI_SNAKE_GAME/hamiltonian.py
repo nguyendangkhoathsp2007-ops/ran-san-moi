@@ -1,8 +1,3 @@
-"""
-hamiltonian.py - Tạo chu trình Hamiltonian và kiểm tra bước đi tắt (Shortcutting)
-Đảm bảo tính an toàn toán học: Rắn không bao giờ tự va chạm, lấp đầy 100% bản đồ.
-"""
-
 from typing import List, Tuple, Dict, Optional, Set
 
 
@@ -22,11 +17,7 @@ class HamiltonianCycle:
         self.is_valid = self._build_cycle()
 
     def _build_cycle(self) -> bool:
-        """
-        Xây dựng chu trình Hamiltonian hoàn chỉnh cho lưới W x H.
-        Áp dụng thuật toán Boustrophedon Serpentine được chứng minh toán học:
-        Yêu cầu ít nhất một kích thước là số chẵn (mặc định 20x20 chẵn).
-        """
+
         if (self.grid_w * self.grid_h) % 2 != 0:
             # Lưới có tổng số ô lẻ không tồn tại chu trình Hamiltonian dạng lưới 4 hướng
             return False
@@ -42,8 +33,6 @@ class HamiltonianCycle:
             path.append((self.grid_w - 1, y))
 
         # 3. Các cột còn lại từ (grid_w - 2) lùi về 0:
-        # Số cột còn lại là (grid_w - 1), là số lẻ nếu grid_w chẵn (ví dụ 19 cột khi grid_w=20).
-        # Đi ziczac lên - xuống xen kẽ từ hàng grid_h - 1 đến hàng 1.
         col_offset = 0
         for x in range(self.grid_w - 2, -1, -1):
             if col_offset % 2 == 0:
@@ -92,16 +81,7 @@ class HamiltonianCycle:
         snake_body: List[Tuple[int, int]],
         snake_len: int
     ) -> bool:
-        """
-        Kiểm tra bước đi tắt (shortcut) có tuyệt đối an toàn và đảm bảo lấp đầy 100% bản đồ:
-        1. cand không được nằm trong thân rắn.
-        2. Nếu rắn đã chiếm >= 70% bản đồ, không đi tắt nữa mà bám sát chu trình chuẩn để thắng 100%.
-        3. Nếu thức ăn nằm trước đuôi (d_food < d_tail):
-           - Không nhảy vượt qua thức ăn (d_cand <= d_food).
-           - Giữ khoảng đệm an toàn tới đuôi (d_tail - d_cand >= 2).
-        4. Nếu thức ăn nằm sau đuôi (d_food >= d_tail):
-           - Chỉ đi tắt nếu khoảng trống tới đuôi rộng (d_tail > 5) và sau khi nhảy còn dư đệm >= 4.
-        """
+      
         if cand in snake_body:
             return False
 
