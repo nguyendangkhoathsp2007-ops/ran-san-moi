@@ -1,9 +1,3 @@
-"""
-main.py - Điểm khởi chạy chính của dự án Game AI Snake
-Phát triển bởi lập trình viên Python & Chuyên gia AI.
-Thuật toán: A* Pathfinding phối hợp Hamiltonian Cycle Shortcutting.
-"""
-
 import sys
 import os
 
